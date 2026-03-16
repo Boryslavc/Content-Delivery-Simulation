@@ -1,6 +1,6 @@
 # Edge Cache (CDN Simulation)
 
-CDN layer for the [Mini AEM Cloud Delivery Pipeline](../README.md): caching, conditional revalidation, and origin shielding. The main README has the [cache states table](../README.md#what-this-demonstrates) and [how this maps to AEM](../README.md#how-this-maps-to-aem); API, write-through flow, and env vars are there too.
+CDN layer for the [Content Delivery Pipeline Simulation](../README.md): caching, conditional revalidation, and origin shielding. The main README has the [cache states table](../README.md#what-this-demonstrates); API, write-through flow, and env vars are there too.
 
 ---
 
@@ -52,9 +52,9 @@ Cache key: `method:path:lang=<Accept-Language>`. Stored per entry: `data`, `expi
 
 ---
 
-## Relevance to AEM
+## Purpose
 
-The full mapping (Fastly CDN, Dispatcher, flush agents, etc.) is in the [main README — How this maps to AEM](../README.md#how-this-maps-to-aem). This service corresponds to the edge-cache and write-through rows there.
+This service serves as the caching layer in the pipeline, implementing HTTP cache semantics and providing origin shielding to improve performance and reduce load on the content service.
 
 ---
 

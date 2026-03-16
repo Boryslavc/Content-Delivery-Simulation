@@ -3,10 +3,10 @@
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: aem-ingress
-  namespace: aem
+  name: content-delivery-ingress
+  namespace: content-delivery
   labels:
-    app: aem
+    app: content-delivery
 spec:
   ingressClassName: nginx
   rules:

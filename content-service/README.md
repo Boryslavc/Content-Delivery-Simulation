@@ -1,6 +1,6 @@
-# Content Service (AEM Publish Simulation)
+# Content Service
 
-Multi-tenant origin server for the [Mini AEM Cloud Delivery Pipeline](../README.md): versioned HTML pages, CRUD, metadata (ETag, Cache-Control), and task queue. API, caching, and env vars are in the **main [README](../README.md)**. The main README also has [how this project maps to AEM](../README.md#how-this-maps-to-aem) (Sling job queue, JCR, Dispatcher cache rules, etc.).
+Multi-tenant origin server for the [Content Delivery Pipeline Simulation](../README.md): versioned HTML pages, CRUD, metadata (ETag, Cache-Control), and task queue. API, caching, and env vars are in the **main [README](../README.md)**.
 
 ---
 
@@ -30,7 +30,7 @@ Stored in the database; no filesystem hierarchy. Seed data or migrations can pop
 
 ## Task queue
 
-- **Purpose:** Limit concurrency and simulate AEM Publish behavior under load.
+- **Purpose:** Limit concurrency and simulate publish-tier behavior under load.
 - **Config:** 3 workers, configurable max queue size.
 - **Usage:** All page I/O runs inside `runTask(async () => { ... })`; see `controllers/pageController.js`.
 
@@ -44,9 +44,9 @@ Stored in the database; no filesystem hierarchy. Seed data or migrations can pop
 
 ---
 
-## Relevance to AEM
+## Purpose
 
-The full mapping (multi-tenant, Sling job queue, JCR, Dispatcher cache rules) is in the [main README — How this maps to AEM](../README.md#how-this-maps-to-aem). This service corresponds to the content-service / publish-side rows there.
+This service serves as the authoritative source of content in the pipeline, handling all CRUD operations and providing metadata for proper caching behavior at the edge layer.
 
 ---
 
@@ -54,7 +54,7 @@ The full mapping (multi-tenant, Sling job queue, JCR, Dispatcher cache rules) is
 
 ```bash
 npm install
-# Set DATABASE_URL (e.g. postgresql://user:pass@localhost:5432/aem_content)
+# Set DATABASE_URL (e.g. postgresql://user:pass@localhost:5432/content_delivery)
 npm start
 npm test
 ```

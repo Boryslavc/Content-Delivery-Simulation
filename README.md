@@ -1,6 +1,6 @@
-# Mini AEM Cloud Delivery Pipeline
+# Content Delivery Pipeline Simulation
 
-A simulation of **Adobe Experience Manager Cloud Service** content delivery: an origin (Content Service), an edge layer (Edge Cache), and optional logging (Loki + Promtail). The goal is to mirror real-world behavior: proper **HTTP cache semantics**, **conditional revalidation**, **multi-tenancy**, and **write-through invalidation** in one small stack.
+A simulation of a modern content delivery architecture: an origin (Content Service), an edge layer (Edge Cache), and optional logging (Loki + Promtail). The goal is to mirror real-world behavior: proper **HTTP cache semantics**, **conditional revalidation**, **multi-tenant content management**, and **write-through invalidation** in one small stack.
 
 What this demonstrates:
 
@@ -9,7 +9,7 @@ What this demonstrates:
 - **Multi-tenant, versioned content:** Content is keyed by client, language, and version (e.g. `client1/en/1.2.0/home`) with full CRUD and metadata (ETag, Cache-Control). A task queue limits concurrency to approximate publish-tier backpressure.
 - **Write-through and invalidation:** When a client updates a page via the edge, the origin updates the page, then pushes the new content into the edge cache and the edge invalidates existing entries for that path—so the pipeline stays consistent without stale reads.
 
-The mappings to real AEM building blocks (Fastly CDN, Dispatcher, Sling job queue, etc.) are summarized in [How this maps to AEM](#how-this-maps-to-aem) below.
+This project serves as an educational tool for understanding modern web content delivery patterns and caching strategies.
 
 ---
 
@@ -41,7 +41,7 @@ The mappings to real AEM building blocks (Fastly CDN, Dispatcher, Sling job queu
 **Content service**
 
 - **Multi-tenant, versioned content model**: clients × languages × versions × page names, with CRUD and metadata (ETag, Last-Modified, Cache-Control) suitable for cache negotiation.
-- **Concurrency control**: a small task queue (e.g. 3 workers) to limit concurrent work and simulate publish-instance backpressure (analogous to Sling job processing).
+- **Concurrency control**: a small task queue (e.g. 3 workers) to limit concurrent work and simulate publish-instance backpressure (analogous to job processing queues in content management systems).
 
 **Cache states (edge)**
 
@@ -56,24 +56,6 @@ Check the `X-Cache` response header to see which state applied. More detail: [ed
 
 ---
 
-## How this maps to AEM
-
-This simulation is intentionally aligned with AEM Cloud Service building blocks so the behavior is recognizable to anyone who has worked with the real stack.
-
-|            This project               |                AEM equivalent                              |
-|---------------------------------------|------------------------------------------------------------|
-| Edge cache                            | **Fastly CDN** (edge caching, cache rules)                 |
-| Conditional revalidation              | **Dispatcher** ETag/If-Modified-Sinceconditional requests  |
-| TTL from origin Cache-Control         | **Dispatcher cache rules** / cache headers from publish    |
-| Cache invalidation on write           | **Dispatcher flush agents** / publish → cache update       |
-| Origin shielding                      | **Dispatcher** as reverse proxy in front of publish        |
-| Write-through                         | **Publish → Dispatcher** cache update after content change |
-| Multi-tenant                          | **Multiple sites, languages, content versions** in AEM     |
-| Task queue, concurrency limit         | **Sling job queue**, backpressure on publish               |
-| CRUD + metadata (ETag, Cache-Control) | **JCR/Sling** APIs, cache-related properties and headers   |
-
----
-
 ## Getting Started
 
 **Prerequisites:** Docker and Docker Compose.
@@ -81,7 +63,7 @@ This simulation is intentionally aligned with AEM Cloud Service building blocks 
 ```bash
 # 1. Clone the repo
 git clone <repo-url>
-cd aem
+cd content-delivery-pipeline
 
 # 2. (Optional) Copy env and edit if needed — see "Environment variables" below
 cp .env.example .env
@@ -163,7 +145,7 @@ Manifests in **`k8s/`**: namespace, Postgres (Secret, PVC, Deployment, Service),
 ```bash
 # Build images for your cluster (see k8s/README.md for minikube/kind)
 kubectl apply -f k8s/
-kubectl -n aem port-forward svc/edge-cache 4000:4000
+kubectl -n content-delivery port-forward svc/edge-cache 4000:4000
 curl http://localhost:4000/pages/client1/en/1.2.0/home
 ```
 

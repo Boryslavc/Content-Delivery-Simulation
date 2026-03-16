@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: postgres
-  namespace: aem
+  namespace: content-delivery
   labels:
     app: postgres
 spec:

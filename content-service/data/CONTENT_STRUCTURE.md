@@ -1,7 +1,7 @@
 # Content Data Structure Documentation
 
 ## Overview
-This document describes the organization and structure of HTML content and metadata for the AEM Cloud Delivery Pipeline simulation.
+This document describes the organization and structure of HTML content and metadata for the Content Delivery Pipeline simulation.
 
 ---
 
@@ -226,18 +226,18 @@ X-Language: en
 
 ---
 
-## Mirrors AEM Cloud Architecture
+## Architecture Patterns
 
-This structure simulates:
+This structure demonstrates modern content delivery patterns:
 - **Multi-tenancy** (multiple clients)
 - **Internationalization** (i18n with language variants)
 - **Content versioning** (semantic versions)
 - **HTTP caching** (Cache-Control, ETag, Last-Modified)
 - **CDN behavior** (different TTLs for browser vs shared cache)
 
-Similar to AEM Cloud Service where:
-- Each client = AEM tenant/site
-- Language folders = language masters
-- Metadata = JCR properties
-- Edge cache = Fastly CDN
-- Content service = AEM Publish instances
+This simulates real-world content management scenarios where:
+- Each client represents a separate tenant/site
+- Language folders provide internationalization support
+- Metadata enables proper caching behavior
+- Edge cache serves as CDN layer
+- Content service acts as the authoritative source

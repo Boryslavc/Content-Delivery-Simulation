@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: content-service
-  namespace: aem
+  namespace: content-delivery
   labels:
     app: content-service
 spec:
